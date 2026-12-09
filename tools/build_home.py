@@ -216,6 +216,12 @@ page = f'''<!DOCTYPE html>
                 <strong>Drop-off audit</strong>
                 <span class="door-d">We test your product as your users do, and show where and why they give up.</span>
               </a>
+              <a class="door" href="/webshop-purchase-audit">
+                <span class="ico ico-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></span>
+                <span class="door-k">You’re paying to bring shoppers in</span>
+                <strong>Webshop Audit</strong>
+                <span class="door-d">Find bugs, intrusive pop-ups and confusing details that could stop shoppers from buying.</span>
+              </a>
             </div>
           </div>
 
