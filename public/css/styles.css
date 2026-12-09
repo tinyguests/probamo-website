@@ -2301,8 +2301,17 @@ h1, h2, h3 { overflow-wrap: break-word; hyphens: manual; }
 }
 .form-group .field-wide { grid-column: 1 / -1; }
 
+/* ---------- Webshop audit offer ---------- */
+#request-offer {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+.offer-intro h2 { margin: 0 0 0.5rem; }
+.offer-intro p { margin: 0; }
+.offer-jump { display: none; }
+
 @media (max-width: 900px) {
   .booking-grid { grid-template-columns: 1fr; }
+  .offer-jump { display: inline-flex; }
 }
 @media (max-width: 600px) {
   .form-group { grid-template-columns: 1fr; }

@@ -22,7 +22,7 @@
     <meta name="theme-color" content="#ffffff" />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/spacegrotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="/css/styles.css?v=offer-layout" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -70,24 +70,22 @@
 
     <main id="main">
       <section class="section booking">
-        <div class="container booking-intro">
-          <p class="eyebrow">Webshop Purchase Audit</p>
-          <h1>Find what could stop shoppers from buying</h1>
-          <p class="lead">You’re paying to bring shoppers to your webshop. We test what happens from the page your ads send them to through checkout and order confirmation.</p>
-          <p>We manually test on four real devices: iPhone, Android, Mac and Windows. We look for bugs, pop-ups that get in the way, and confusing or missing information that could make shoppers give up.</p>
-          <p>You receive a prioritized report with the affected pages and devices, screenshots or recordings where useful, and steps your team or agency can follow to reproduce each bug.</p>
-          <a class="btn btn-primary" href="#request-offer">Request an offer</a>
-        </div>
-      </section>
-
-      <section id="request-offer" class="section section-alt booking">
         <div class="container booking-grid">
           <div class="booking-intro">
-            <h2>Request an offer</h2>
-            <p>Share your webshop and company details. We’ll review your request and email you a written offer with scope and pricing.</p>
+            <p class="eyebrow">Webshop Purchase Audit</p>
+            <h1>Find what could stop shoppers from buying</h1>
+            <p class="lead">You’re paying to bring shoppers to your webshop. We test what happens from the page your ads send them to through checkout and order confirmation.</p>
+            <p>We manually test on four real devices: iPhone, Android, Mac and Windows. We look for bugs, pop-ups that get in the way, and confusing or missing information that could make shoppers give up.</p>
+            <p>You receive a prioritized report with the affected pages and devices, screenshots or recordings where useful, and steps your team or agency can follow to reproduce each bug.</p>
+            <a class="btn btn-primary offer-jump" href="#request-offer">Request an offer</a>
           </div>
-          <form class="contact-form booking-form" action="/api/contact" method="post" data-enquiry-form
-            data-success="&lt;h3&gt;Your offer request has been received.&lt;/h3&gt;&lt;p&gt;We’ll review it and reply by email.&lt;/p&gt;">
+          <form id="request-offer" class="contact-form booking-form" action="/api/contact" method="post" data-enquiry-form
+            aria-labelledby="offer-heading"
+            data-success="&lt;h3 id=&quot;offer-heading&quot;&gt;Your offer request has been received.&lt;/h3&gt;&lt;p&gt;We’ll review it and reply by email.&lt;/p&gt;">
+            <div class="field-wide offer-intro">
+              <h2 id="offer-heading">Request an offer</h2>
+              <p>Share your webshop and company details. We’ll review your request and email you a written offer with scope and pricing.</p>
+            </div>
             <input type="hidden" name="form_type" value="offer" />
             <fieldset class="form-group field-wide">
               <legend>Contact details</legend>
