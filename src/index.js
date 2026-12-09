@@ -9,6 +9,7 @@ const ALLOWED_ORIGINS = ["https://probamo.com", "https://www.probamo.com"];
 const PACKAGES = [
   "Acceptance testing",
   "Drop-off audit",
+  "Webshop Purchase Audit",
   "Manual QA testing",
   "Ongoing testing",
   "General question",
@@ -34,13 +35,22 @@ const LIMITS = {
   position: 100,
   company: 200,
   company_id: 300,
+  address: 300,
+  postal_code: 30,
+  city: 100,
+  country: 100,
   website: 300,
   deadline: 300,
   message: 5000,
 };
 
-// Two forms post here: a short question form on the homepage and the "Book a call" form.
+// All website enquiry forms use the same mail delivery endpoint.
 const FORMS = {
+  offer: {
+    page: "/webshop-purchase-audit",
+    anchor: "#request-offer",
+    required: ["name", "email", "company", "address", "postal_code", "city", "country", "website"],
+  },
   question: { page: "/", anchor: "#contact", required: ["name", "email", "message"] },
   call: { page: "/book-a-call", anchor: "#booking", required: ["name", "position", "company", "email", "package", "message"] },
 };
@@ -88,12 +98,14 @@ async function processContact(request, env) {
 
   const field = (key) => String(form.get(key) ?? "").trim();
 
+  const requestedForm = field("form_type");
+  const formType = Object.hasOwn(FORMS, requestedForm) ? requestedForm : "question";
+
   // Honeypot: real visitors never see or fill this field.
   if (field("company_website")) {
-    return json({ ok: true });
+    return json({ ok: true, form: formType });
   }
 
-  const formType = field("form_type") === "call" ? "call" : "question";
   const data = {
     form: formType,
     name: field("name"),
@@ -102,8 +114,13 @@ async function processContact(request, env) {
     position: field("position"),
     company: field("company"),
     company_id: field("company_id"),
+    address: field("address"),
+    postal_code: field("postal_code"),
+    city: field("city"),
+    country: field("country"),
     website: field("website"),
-    package: field("package") || (formType === "question" ? "General question" : ""),
+    package: formType === "offer" ? "Webshop Purchase Audit" :
+      field("package") || (formType === "question" ? "General question" : ""),
     deadline: field("deadline"),
     message: field("message"),
   };
@@ -141,11 +158,7 @@ async function processContact(request, env) {
       from: FROM,
       to: TO,
       reply: { name: oneLine(data.name), email: data.email },
-      subject: oneLine(
-        data.form === "call"
-          ? `Call request: ${data.package} — ${data.company} (${data.name})`
-          : `Website question — ${data.name}`,
-      ),
+      subject: oneLine(emailSubject(data)),
       text: emailText(data, request),
     });
 
@@ -167,11 +180,22 @@ function validate(d) {
     email: "your email address",
     package: "the service you need",
     message: "your message",
+    address: "your registered address",
+    postal_code: "your postal code",
+    city: "your city",
+    country: "your country",
+    website: "your webshop URL",
   };
   for (const key of FORMS[d.form].required) {
     if (!d[key]) errors.push(`Please enter ${labels[key]}.`);
   }
   if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) errors.push("Please check your email address.");
+  if (d.form === "offer" && d.website) {
+    const url = URL.canParse(d.website) ? new URL(d.website) : null;
+    if (!url || !/^https?:$/.test(url.protocol) || url.username || url.password) {
+      errors.push("Please enter a valid webshop URL starting with https:// or http://.");
+    }
+  }
   if (d.package && !PACKAGES.includes(d.package)) errors.push("Please choose a service from the list.");
   for (const [key, max] of Object.entries(LIMITS)) {
     if (d[key].length > max) errors.push(`The ${key} field is too long (max ${max} characters).`);
@@ -196,9 +220,31 @@ async function verifyTurnstile(token, request, secret) {
   }
 }
 
+function emailSubject(d) {
+  if (d.form === "offer") return `Offer request: ${d.package} — ${d.company}`;
+  if (d.form === "call") return `Call request: ${d.package} — ${d.company} (${d.name})`;
+  return `Website question — ${d.name}`;
+}
+
 function emailText(d, request) {
   const country = request.cf?.country ? ` (${request.cf.country})` : "";
   const row = (label, value) => `${(label + ":").padEnd(22)}${value || "—"}`;
+  if (d.form === "offer") {
+    return [
+      `New Webshop Purchase Audit offer request${country}`, "",
+      row("Name", d.name),
+      row("Email", d.email),
+      row("Legal company name", d.company),
+      row("Registered address", d.address),
+      row("Postal code", d.postal_code),
+      row("City", d.city),
+      row("Country", d.country),
+      row("VAT or tax ID", d.company_id),
+      row("Webshop URL", d.website), "",
+      "Audit priorities:", d.message || "—", "",
+      "Reply to this email to answer the sender directly.",
+    ].join("\n");
+  }
   const heading =
     d.form === "call" ? `New call request from the Probamo website${country}` : `New question from the Probamo website${country}`;
   const rows =

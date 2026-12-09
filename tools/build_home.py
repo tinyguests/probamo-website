@@ -372,6 +372,7 @@ page = f'''<!DOCTYPE html>
             </p>
             <div class="foot-actions">
               <a class="text-link" href="/drop-off-audit">More about the drop-off audit →</a>
+              <a class="text-link" href="/webshop-purchase-audit">Webshop Purchase Audit →</a>
               <a class="btn btn-ghost" href="/book-a-call?service=Drop-off%20audit">Book a call about a drop-off audit</a>
             </div>
           </div>
