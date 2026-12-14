@@ -155,7 +155,7 @@ PAGES = [
             ("How do you recruit test users?", "We agree the profile with you, such as role, industry, experience or device, and recruit people who match it. Your own customers can also take part."),
             ("What types of product do you audit?", "Web apps, SaaS products, mobile apps, webshops and customer portals: anything where users sign up, try, buy or subscribe."),
         ],
-        "related": ["acceptance-testing", "mobile-app-testing", "webshop-qa", "webshop-purchase-audit"],
+        "related": ["acceptance-testing", "mobile-app-testing", "webshop-qa"],
     },
     {
         "slug": "manual-qa-testing",
@@ -261,7 +261,7 @@ PAGES = [
             ("Can you test before a sales campaign?", "Yes. Testing before a campaign or seasonal peak is one of the most common reasons to book."),
             ("What if users add to cart but don’t buy?", "That is a drop-off problem. A drop-off audit looks at why customers abandon the checkout and what to fix first."),
         ],
-        "related": ["drop-off-audit", "website-qa", "manual-qa-testing", "webshop-purchase-audit"],
+        "related": ["drop-off-audit", "website-qa", "manual-qa-testing"],
     },
     {
         "slug": "mobile-app-testing",
@@ -612,7 +612,6 @@ def page(p):
           </div>''', "faq-h")
 
     related_labels = {slug: data["nav"] for slug, data in BY_SLUG.items()}
-    related_labels["webshop-purchase-audit"] = "Webshop Purchase Audit"
     related = "\n".join(
         f'            <li><a href="/{r}">{esc(related_labels[r])}</a></li>' for r in p["related"])
     section(f'''          <h2 id="related-h" class="related-h">Related services</h2>
@@ -694,7 +693,7 @@ def main():
         out = PUBLIC / f'{p["slug"]}.html'
         out.write_text(page(p), encoding="utf-8")
         print("wrote", out.relative_to(PUBLIC.parent))
-    for name in ["index.html", "book-a-call.html", "webshop-purchase-audit.html", "privacy.html", "terms.html", "404.html"]:
+    for name in ["index.html", "book-a-call.html", "privacy.html", "terms.html", "404.html"]:
         sync_shared(PUBLIC / name)
         print("synced", name)
 

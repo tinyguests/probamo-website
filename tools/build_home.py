@@ -210,17 +210,17 @@ page = f'''<!DOCTYPE html>
                 <strong>Acceptance testing</strong>
                 <span class="door-d">Verify it against what was agreed before you sign off, pay or go live.</span>
               </a>
+              <a class="door" href="#qa-strategy">
+                <span class="ico ico-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M3 6h1M3 12h1M3 18h1"/></svg></span>
+                <span class="door-k">You want a stronger QA process</span>
+                <strong>QA Strategy</strong>
+                <span class="door-d">Improve how you test, get ongoing QA support or set up test automation.</span>
+              </a>
               <a class="door" href="/drop-off-audit">
                 {ico("userminus", "ico-coral")}
                 <span class="door-k">Users drop off or never pay</span>
                 <strong>Drop-off audit</strong>
                 <span class="door-d">We test your product as your users do, and show where and why they give up.</span>
-              </a>
-              <a class="door" href="/webshop-purchase-audit">
-                <span class="ico ico-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></span>
-                <span class="door-k">You’re paying to bring shoppers in</span>
-                <strong>Webshop Audit</strong>
-                <span class="door-d">Find bugs, intrusive pop-ups and confusing details that could stop shoppers from buying.</span>
               </a>
             </div>
           </div>
@@ -342,6 +342,32 @@ page = f'''<!DOCTYPE html>
         </div>
       </section>
 
+      <section id="qa-strategy" class="section">
+        <div class="container">
+          <header class="section-head">
+            <h2>QA Strategy</h2>
+            <p>Lift your QA strategy to the next level. We work with your team to decide what to test, when to test it and which checks are worth automating.</p>
+          </header>
+          <div class="cards cards-three">
+            <article class="card">
+              <h3>Build a QA plan</h3>
+              <p>Review your current process and agree on test coverage, release checks and who owns them.</p>
+            </article>
+            <article class="card">
+              <h3>Get ongoing QA support</h3>
+              <p>We can run regular testing for you, work alongside your team or help you find an external QA partner.</p>
+            </article>
+            <article class="card">
+              <h3>Set up test automation</h3>
+              <p>Identify repeatable checks worth automating and get support with setup, whether Probamo runs it or you outsource it to a specialist.</p>
+            </article>
+          </div>
+          <div class="offer-foot">
+            <a class="btn btn-primary" href="/book-a-call?service=QA%20Strategy">Book a call about QA Strategy</a>
+          </div>
+        </div>
+      </section>
+
       <section id="drop-off" class="section section-alt">
         <div class="container">
           <header class="section-head">
@@ -378,7 +404,6 @@ page = f'''<!DOCTYPE html>
             </p>
             <div class="foot-actions">
               <a class="text-link" href="/drop-off-audit">More about the drop-off audit →</a>
-              <a class="text-link" href="/webshop-purchase-audit">Webshop Purchase Audit →</a>
               <a class="btn btn-ghost" href="/book-a-call?service=Drop-off%20audit">Book a call about a drop-off audit</a>
             </div>
           </div>

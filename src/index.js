@@ -8,6 +8,7 @@ const ALLOWED_ORIGINS = ["https://probamo.com", "https://www.probamo.com"];
 
 const PACKAGES = [
   "Acceptance testing",
+  "QA Strategy",
   "Drop-off audit",
   "Webshop Purchase Audit",
   "Manual QA testing",
